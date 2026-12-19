@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Amit Kumar Sah · Full Stack Developer</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      /* The same color names work in both themes. */
+      body {
+        --paper: #fffefa;
+        --ink: #162f2c;
+        --bg: #e5ece6;
+        --line: #d6dfda;
+        --muted: #49625d;
+        --accent: #12614c;
+        --soft: #e5f4eb;
+      }
+      body.dark {
+        color-scheme: dark;
+        --paper: #142724;
+        --ink: #f2f7ef;
+        --bg: #091815;
+        --line: #33504a;
+        --muted: #b1c9c1;
+        --accent: #97ecc0;
+        --soft: #203f36;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 24px 14px;
+        background:
+          radial-gradient(var(--line) 1px, transparent 1px) 0 0/18px 18px,
+          var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        width: min(100%, 450px);
+        min-width: 0;
+        border-radius: 26px;
+        background: var(--paper);
+        box-shadow: 0 22px 60px #092e241c;
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
+      header {
+        position: relative;
+        height: 143px;
+        background: #123b35;
+        isolation: isolate;
+      }
+      .art {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+      }
+      button,
+      a {
+        cursor: pointer;
+        color: inherit;
+        font: inherit;
+        text-decoration: none;
+        border: none;
+        font-weight: 600;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #ed8826;
+        outline-offset: 3px;
+      }
+      #theme {
+        position: absolute;
+        right: 18px;
+        top: 16px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--paper);
+        width: 44px;
+        height: 44px;
+      }
+      svg {
+        vertical-align: middle;
+      }
+      .sun,
+      .dark .moon {
+        display: none;
+      }
+      .dark .sun {
+        display: block;
+      }
+      section {
+        padding: 0 clamp(18px, 6vw, 32px) 22px;
+        position: relative;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: -46px;
+        gap: 4px;
+      }
+      .avatar {
+        display: grid;
+        place-items: center;
+        background: #f8ce7c;
+        color: #153931;
+        border-radius: 50%;
+        border: 5px solid var(--paper);
+        font: bold 35px Georgia;
+        width: 94px;
+        height: 94px;
+        letter-spacing: -2px;
+      }
+      .status {
+        font-size: 13px;
+        color: var(--accent);
+        margin-bottom: 7px;
+      }
+      .status:before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #29ab71;
+        border-radius: 50%;
+        margin-right: 7px;
+      }
+      h1 {
+        font: bold clamp(29px, 7vw, 39px) / 1.12 Georgia;
+        letter-spacing: -1.4px;
+        margin: 17px 0 6px;
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      ul {
+        display: flex;
+        gap: 7px;
+        list-style: none;
+        flex-wrap: wrap;
+        padding: 0;
+        margin: 19px 0 24px;
+      }
+      li {
+        padding: 6px 12px;
+        background: var(--soft);
+        color: var(--accent);
+        border-radius: 8px;
+        font: 600 13px/1.45 monospace;
+      }
+      article {
+        border-block: 1px solid var(--line);
+        padding: 18px 0;
+        min-height: 144px;
+      }
+      .row,
+      footer,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      small {
+        font: bold 11px/1.4 monospace;
+        letter-spacing: 1.3px;
+        color: var(--muted);
+      }
+      #next {
+        background: none;
+        color: var(--accent);
+        font-size: 14px;
+        padding: 9px 0 9px 12px;
+      }
+      #project {
+        display: inline-block;
+        margin: 6px 0 3px;
+        font-size: 18px;
+      }
+      a:hover,
+      #next:hover {
+        text-decoration: underline;
+      }
+      footer {
+        padding-top: 22px;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      #copy {
+        background: var(--ink);
+        color: var(--paper);
+        border-radius: 12px;
+        padding: 13px 18px;
+      }
+      nav {
+        gap: 16px;
+      }
+      nav a {
+        padding: 10px 0;
+      }
+      /* Stack the contact links on small screens. */
+      @media (max-width: 390px) {
+        #copy {
+          width: 100%;
+        }
+        nav {
+          justify-content: space-evenly;
+          width: 100%;
+        }
+        li {
+          padding: 6px 8px;
+        }
+        header {
+          height: 119px;
+        }
+      }
+    
+      /* On wide screens, give the profile and projects their own columns. */
+      @media (min-width: 760px) {
+        body { padding: 0; display: block; }
+        main { width: 100%; min-height: 100vh; border: 0; border-radius: 0; }
+        header { height: 31vw; }
+        #theme { top: 24px; right: 4vw; }
+        section {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          column-gap: 6vw;
+          padding: 0 7vw 40px;
+        }
+        .top, footer { grid-column: 1 / -1; }
+        .top { margin-top: -60px; }
+        .avatar { width: 120px; height: 120px; font-size: 44px; }
+        h1 { font-size: clamp(36px, 4vw, 64px); }
+        article {
+          grid-column: 2;
+          grid-row: 2 / 5;
+          align-self: center;
+          padding: 0 0 0 4vw;
+          border: none;
+          border-left: 1px solid var(--line);
+        }
+        #project { font-size: 24px; }
+        p { font-size: 17px; }
+        footer { border-top: 1px solid var(--line); margin-top: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main aria-label="Developer profile">
+      <header>
+        <!-- Decorative hills and sunset -->
+        <svg
+          class="art"
+          viewBox="0 0 450 143"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <circle fill="#ffce77" cx="283" cy="70" r="38" />
+          <path fill="#377968" d="M0 65Q60 10 157 76T328 74T480 40V160H0Z" />
+          <path fill="#225649" d="M0 105Q110 8 218 96T480 45V160H0Z" />
+          <path fill="#0c302c" d="M0 134Q62 72 166 113T330 100T480 93V160H0Z" />
+          <g fill="none" stroke="#ceebbf" stroke-width="1.6">
+            <path d="M154 32q6 -1 10 5q4 -6 10 -5M185 46q4 -1 7 4q3 -5 7 -4" />
+          </g>
+        </svg>
+        <button id="theme" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z" />
+            <g class="sun">
+              <circle cx="12" cy="12" r="5" />
+              <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" />
+            </g>
+          </svg>
+        </button>
+      </header>
+      <section>
+        <div class="top">
+          <div class="avatar" aria-hidden="true">AS</div>
+          <strong class="status">Open to work</strong>
+        </div>
+        <h1>Amit Kumar Sah</h1>
+        <p>Full Stack Developer · Bengaluru, India</p>
+        <ul aria-label="Technical skills">
+          <li>React.js</li>
+          <li>Node.js</li>
+          <li>JavaScript</li>
+        </ul>
+        <article>
+          <div class="row"><small id="count"></small><button id="next">Next project →</button></div>
+          <div aria-live="polite">
+            <a id="project" target="_blank" rel="noopener"></a>
+            <p id="description"></p>
+          </div>
+        </article>
+        <footer>
+          <button id="copy" aria-live="polite">Copy email</button>
+          <nav>
+            <a href="https://github.com/amitsah02">GitHub ↗</a
+            ><a href="https://www.linkedin.com/in/amit-kr-sah">LinkedIn ↗</a>
+          </nav>
+        </footer>
+      </section>
+    </main>
+    <script>
+      // 1. Remember the visitor's theme after a refresh.
+      const themeButton = document.getElementById("theme");
+      let darkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+      try {
+        const savedTheme = localStorage.getItem("dark");
+        if (savedTheme !== null) {
+          darkMode = savedTheme === "true";
+        }
+      } catch {
+        // When storage is blocked, keep the device's theme.
+      }
+
+      function updateTheme() {
+        document.body.classList.toggle("dark", darkMode);
+        themeButton.setAttribute("aria-pressed", String(darkMode));
+      }
+
+      function changeTheme() {
+        darkMode = !darkMode;
+        updateTheme();
+        try {
+          localStorage.setItem("dark", String(darkMode));
+        } catch {
+          // The button still works for this visit.
+        }
+      }
+
+      updateTheme();
+      themeButton.addEventListener("click", changeTheme);
+
+      // 2. Each project has a name, description and link.
+      const projects = [
+        {
+          name: "Document search",
+          description: "Ask a question and find relevant passages in uploaded documents.",
+          link: "https://github.com/amitsah02/rag-agent-platform",
+        },
+        {
+          name: "FinTrack",
+          description: "Follow market trends and track investments in a portfolio dashboard.",
+          link: "https://fintrack-financial-trading.onrender.com/",
+        },
+        {
+          name: "Apna Video Call",
+          description: "Start a video meeting and talk with others directly in your browser.",
+          link: "https://apna-video-call-xxi2.onrender.com/",
+        },
+      ];
+
+      let currentIndex = 0;
+      const projectLink = document.getElementById("project");
+      const description = document.getElementById("description");
+      const counter = document.getElementById("count");
+
+      function showProject() {
+        const project = projects[currentIndex];
+        projectLink.textContent = project.name + " ↗";
+        projectLink.href = project.link;
+        description.textContent = project.description;
+        counter.textContent = "PROJECT " + (currentIndex + 1) + " / " + projects.length;
+      }
+
+      function nextProject() {
+        currentIndex++;
+        // After the last project, go back to the first one.
+        if (currentIndex === projects.length) {
+          currentIndex = 0;
+        }
+        showProject();
+      }
+
+      showProject();
+      document.getElementById("next").addEventListener("click", nextProject);
+
+      // 3. Copy my email and show a short confirmation.
+      const copyButton = document.getElementById("copy");
+      const email = "aks.amit113@gmail.com";
+      let messageTimer;
+
+      async function copyEmail() {
+        try {
+          await navigator.clipboard.writeText(email);
+          copyButton.textContent = "Copied ✓";
+          clearTimeout(messageTimer);
+          messageTimer = setTimeout(function () {
+            copyButton.textContent = "Copy email";
+          }, 2000);
+        } catch {
+          window.prompt("Copy my email address manually:", email);
+        }
+      }
+
+      copyButton.addEventListener("click", copyEmail);
+    </script>
+  </body>
+</html>
